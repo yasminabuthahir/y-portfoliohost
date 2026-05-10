@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yasmin A — AI & Computer Vision Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg: #080808;
+  --bg2: #0f0f0f;
+  --border: #1c1c1c;
+  --border2: #282828;
+  --text: #f0f0f0;
+  --muted: #949292;
+  --muted2: #ccc;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.4rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8,8,8,0.92);
+  backdrop-filter: blur(12px);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 3rem 6rem;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.hero-inner { max-width: 900px; }
+.hero-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-label::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--text);
+  opacity: 0.4;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--muted);
+}
+.hero-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 520px;
+  margin-bottom: 3rem;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn {
+  padding: 0.75rem 1.8rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  border: none;
+}
+.btn-fill { background: var(--text); color: var(--bg); }
+.btn-fill:hover { background: #ccc; }
+.btn-outline {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border2);
+}
+.btn-outline:hover { color: var(--text); border-color: var(--muted2); }
+
+.hero-meta {
+  position: absolute;
+  bottom: 6rem; right: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  text-align: right;
+}
+.hero-meta-item {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.hero-meta-item strong {
+  display: block;
+  font-size: 1.5rem;
+  font-family: 'Playfair Display', serif;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.section { border-bottom: 1px solid var(--border); }
+.section-inner { max-width: 1100px; margin: 0 auto; padding: 5rem 3rem; }
+.section-header {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--muted2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-top: 6px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.section-title em { font-style: italic; font-weight: 400; color: var(--muted); }
+
+.about-grid { display: grid; grid-template-columns: 200px 1fr; gap: 4rem; }
+.about-body p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+}
+.about-body p strong { color: var(--text); font-weight: 500; }
+.about-quote {
+  border-left: 1px solid var(--border2);
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+.skills-section { display: grid; grid-template-columns: 200px 1fr; gap: 4rem; }
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.skill-group {
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.skill-group:nth-child(odd) { padding-right: 2.5rem; border-right: 1px solid var(--border); }
+.skill-group:nth-child(even) { padding-left: 2.5rem; }
+.skill-group-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 0.8rem;
+}
+.skill-list { font-size: 0.875rem; color: var(--muted); line-height: 1.9; }
+
+.projects-list { display: flex; flex-direction: column; }
+.project-row {
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  gap: 4rem;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+  transition: background 0.2s;
+}
+.project-row:first-child { border-top: 1px solid var(--border); }
+.project-row:hover { background: rgba(255,255,255,0.015); }
+.project-index {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--muted2);
+  padding-top: 4px;
+}
+.project-badge-featured {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  border: 1px solid var(--border2);
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  margin-bottom: 0.5rem;
+}
+.project-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+.project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; max-width: 520px; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.project-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.67rem;
+  color: var(--muted2);
+  border: 1px solid var(--border2);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+}
+.project-links-col { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 4px; }
+.project-link {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted2);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+.project-link:hover { color: var(--text); }
+
+.exp-list { display: flex; flex-direction: column; }
+.exp-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 4rem;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.exp-row:first-child { border-top: 1px solid var(--border); }
+.exp-date { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted2); line-height: 1.7; padding-top: 3px; }
+.exp-role { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
+.exp-company { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.7rem; }
+.exp-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.75; max-width: 520px; }
+
+.ach-grid { display: grid; grid-template-columns: 200px 1fr; gap: 4rem; }
+.ach-list { display: flex; flex-direction: column; }
+.ach-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.ach-item:first-child { border-top: 1px solid var(--border); }
+.ach-bullet { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted2); padding-top: 4px; flex-shrink: 0; }
+.ach-item strong { color: var(--text); font-weight: 500; }
+
+.blog-grid-inner { display: grid; grid-template-columns: repeat(3, 1fr); }
+.blog-card {
+  padding: 2rem;
+  border-right: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.blog-card:last-of-type { border-right: none; }
+.blog-card:hover { background: rgba(255,255,255,0.02); }
+.blog-cat {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 0.8rem;
+}
+.blog-title { font-size: 0.9rem; font-weight: 600; line-height: 1.5; margin-bottom: 0.8rem; }
+.blog-excerpt { font-size: 0.82rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; }
+.blog-foot { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted2); }
+.blog-coming {
+  border-top: 1px solid var(--border);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: span 3;
+}
+.blog-coming-inner {
+  border: 1px dashed var(--border2);
+  border-radius: 3px;
+  padding: 1rem 2rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted2);
+  letter-spacing: 0.08em;
+}
+
+.contact-grid-inner { display: grid; grid-template-columns: 200px 1fr; gap: 4rem; }
+.contact-body p { font-size: 0.95rem; color: var(--muted); line-height: 1.75; max-width: 460px; margin-bottom: 2rem; }
+.contact-links { display: flex; flex-direction: column; }
+.contact-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.875rem;
+  transition: color 0.2s;
+}
+.contact-link:first-child { border-top: 1px solid var(--border); }
+.contact-link:hover { color: var(--text); }
+.contact-arrow { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--muted2); transition: transform 0.2s, color 0.2s; }
+.contact-link:hover .contact-arrow { transform: translateX(4px); color: var(--text); }
+
+footer {
+  padding: 2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-text { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--muted2); letter-spacing: 0.04em; }
+
+.fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 0 1.5rem 5rem; }
+  .hero-meta { display: none; }
+  .section-inner { padding: 4rem 1.5rem; }
+  .section-header, .about-grid, .skills-section, .ach-grid, .contact-grid-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  .project-row { grid-template-columns: 1fr; gap: 1rem; }
+  .exp-row { grid-template-columns: 1fr; gap: 0.8rem; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .skill-group:nth-child(odd) { border-right: none; padding-right: 0; }
+  .skill-group:nth-child(even) { padding-left: 0; }
+  .blog-grid-inner { grid-template-columns: 1fr; }
+  .blog-card { border-right: none; }
+  .blog-coming { grid-column: span 1; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Yasmin A.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">AI & Computer Vision Engineer · Bangalore, India</div>
+    <h1>Building machines<br/>that <em>see the world.</em></h1>
+    <p class="hero-sub">I design and deploy end-to-end computer vision systems — from model training to production inference on edge hardware. Currently at Nexilis Electronics, shipping real-time video analytics in the field.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-fill">View Work</a>
+      <a href="https://www.linkedin.com/in/yasmin-abuthahir" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+      <a href="https://github.com/yasminabuthahir" target="_blank" class="btn btn-outline">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><strong>10+</strong>Production CV modules</div>
+    <div class="hero-meta-item"><strong>8.41</strong>B.Tech CGPA / 10</div>
+    <div class="hero-meta-item"><strong>5+</strong>Open source projects</div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="section-num">01 — About</div>
+      <h2 class="section-title">Engineer by training,<br/><em>builder by instinct.</em></h2>
+    </div>
+    <div class="about-grid fade-up">
+      <div></div>
+      <div class="about-body">
+        <p>I'm an AI Engineer with a B.Tech in Electronics & Computer Engineering (specialisation in AI & Data Science) — CGPA 8.41/10.</p>
+        <p>At <strong>Nexilis Electronics</strong>, I own the full production pipeline — writing config-driven multi-camera backends, building REST API integration layers, and deploying packaged inference binaries on <strong>edge boxes and NPU/CPU/GPU boards</strong> running Linux. I've shipped 10+ real-time video analytics modules including face recognition, intrusion detection, person re-identification, vehicle OCR, and dynamic privacy masking.</p>
+        <div class="about-quote">"I don't just train models — I build the systems that run them reliably in the real world."</div>
+        <p> I'm interested in the intersection of deep learning and resource-constrained edge hardware — making powerful models run fast where compute is limited.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="section" id="skills">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="section-num">02 — Skills</div>
+      <h2 class="section-title">What I work<br/><em>with.</em></h2>
+    </div>
+    <div class="skills-section fade-up">
+      <div></div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="skill-group-label">Programming Languages</div>
+          <div class="skill-list">Python · C · C++ · Java</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">CV & Deep Learning</div>
+          <div class="skill-list">YOLOv8 · FaceNet · OSNet · ResNet-50 · MobileNet · PaddleOCR · OpenCV · PyTorch</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Edge Deployment & Hardware</div>
+          <div class="skill-list">Edge boxes · NPU / CPU / GPU Inference · ONNX · Model Quantization · Linux</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">ML & AI Architectures</div>
+          <div class="skill-list">CNNs · Transformers · BERT · LSTM · GRU · XGBoost · Scikit-learn</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Backend & APIs</div>
+          <div class="skill-list">FastAPI · REST API Design · Docker · Git · SQLite</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Data & Frontend</div>
+          <div class="skill-list">NumPy · Pandas · React · Streamlit · HTML / CSS / JS</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Tools & Platforms</div>
+          <div class="skill-list">Visual Studio Code · MATLAB · Arduino · Jupyter</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Certifications</div>
+          <div class="skill-list">NVIDIA Jetson AI (×2) · Google Advanced Data Analytics · AICTE MathWorks AI · Google IT Automation · Cadence C++</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="section" id="projects">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="section-num">03 — Projects</div>
+      <h2 class="section-title">Things I've<br/><em>built.</em></h2>
+    </div>
+    <div class="projects-list fade-up">
+      <div class="project-row">
+        <div class="project-index">
+          <div class="project-badge-featured">Featured</div>
+          <div>001</div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Multi-Application Video Analytics System</div>
+          <div class="project-desc">Production-grade, config-driven multi-camera video analytics platform. A single config.json governs camera feeds, analytics modules, model paths, ROI zones, and API ports. Supports runtime hot-reload from a React frontend without restarting the backend. Deployed on edge boxes. Features: people counting, intrusion detection, face recognition, person re-ID, privacy masking, vehicle OCR, fire detection, loitering, zone counting.</div>
+          <div class="project-tags">
+            <span class="project-tag">Python</span><span class="project-tag">YOLOv8</span><span class="project-tag">FaceNet</span><span class="project-tag">OSNet</span><span class="project-tag">FastAPI</span><span class="project-tag">React</span><span class="project-tag">OpenCV</span><span class="project-tag">RKNN</span><span class="project-tag">Docker</span><span class="project-tag">SQLite</span><span class="project-tag">JWT</span>
+          </div>
+        </div>
+        <div class="project-links-col">
+          <a href="https://github.com/yasminabuthahir/video-analytics-system" target="_blank" class="project-link">GitHub ↗</a>
+          <a href="https://video-analytics-system-git-main-yasminabuthahirs-projects.vercel.app" target="_blank" class="project-link">Live ↗</a>
+        </div>
+      </div>
+      <div class="project-row">
+        <div class="project-index">002</div>
+        <div class="project-body">
+          <div class="project-title">Vehicle Number Plate OCR Pipeline</div>
+          <div class="project-desc">Two-stage detection and recognition pipeline — YOLOv8 detects the plate region, PaddleOCR extracts text with confidence scores. FastAPI endpoint accepts an image and returns structured JSON. Handles real-world occlusion and variable lighting.</div>
+          <div class="project-tags">
+            <span class="project-tag">Python</span><span class="project-tag">YOLOv8</span><span class="project-tag">PaddleOCR</span><span class="project-tag">FastAPI</span><span class="project-tag">OpenCV</span>
+          </div>
+        </div>
+        <div class="project-links-col">
+          <a href="https://github.com/yasminabuthahir" target="_blank" class="project-link">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-row">
+        <div class="project-index">003</div>
+        <div class="project-body">
+          <div class="project-title">Face Recognition Attendance System</div>
+          <div class="project-desc">Registers individuals as FaceNet embeddings from a single reference photo. Real-time recognition from a live webcam stream. Logs attendance with timestamps to SQLite. Handles partial occlusion and multiple simultaneous subjects.</div>
+          <div class="project-tags">
+            <span class="project-tag">Python</span><span class="project-tag">FaceNet</span><span class="project-tag">OpenCV</span><span class="project-tag">PyTorch</span><span class="project-tag">SQLite</span>
+          </div>
+        </div>
+        <div class="project-links-col">
+          <a href="https://github.com/yasminabuthahir" target="_blank" class="project-link">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-row">
+        <div class="project-index">004</div>
+        <div class="project-body">
+          <div class="project-title">Ground Water Quality Prediction — Hybrid DL Model</div>
+          <div class="project-desc">Hybrid GRU + XGBoost architecture for long-term water quality prediction. Frames the problem as combined temporal modelling and feature extraction. Achieved R² of 99.27% across temporal variations.</div>
+          <div class="project-tags">
+            <span class="project-tag">Python</span><span class="project-tag">GRU</span><span class="project-tag">XGBoost</span><span class="project-tag">NumPy</span><span class="project-tag">Pandas</span>
+          </div>
+        </div>
+        <div class="project-links-col">
+          <a href="https://github.com/yasminabuthahir" target="_blank" class="project-link">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-row">
+        <div class="project-index">005</div>
+        <div class="project-body">
+          <div class="project-title">Content-Based Movie Recommendation System</div>
+          <div class="project-desc">End-to-end NLP recommendation system using the TMDB dataset — TF-IDF vectorisation, stemming, and cosine similarity. Deployed as a Streamlit web app with API integration, hosted publicly on Heroku.</div>
+          <div class="project-tags">
+            <span class="project-tag">Python</span><span class="project-tag">NLP</span><span class="project-tag">Scikit-learn</span><span class="project-tag">Streamlit</span><span class="project-tag">Heroku</span>
+          </div>
+        </div>
+        <div class="project-links-col">
+          <a href="https://github.com/yasminabuthahir" target="_blank" class="project-link">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="section" id="experience">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="section-num">04 — Experience</div>
+      <h2 class="section-title">Where I've<br/><em>worked.</em></h2>
+    </div>
+    <div class="exp-list fade-up">
+      <div class="exp-row">
+        <div class="exp-date">Jul 2025 — Present<br/>Bangalore, India<br/>Full Time</div>
+        <div>
+          <div class="exp-role">AI Engineer</div>
+          <div class="exp-company">Nexilis Electronics</div>
+          <div class="exp-desc">Owns the full production CV pipeline — config-driven multi-camera backend, REST API integration layers, and edge deployment on NPU boards. Retrained models for client-specific environments. Shipped 10+ production analytics modules.</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-date">Jun 2023 — Jul 2023<br/>Hyderabad, India<br/>Onsite</div>
+        <div>
+          <div class="exp-role">Machine Learning Intern</div>
+          <div class="exp-company">ETDC, STQC — Ministry of Electronics & IT</div>
+          <div class="exp-desc">ML model evaluation and testing at India's national standardisation body for electronics.</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-date">May 2023 — Sep 2023<br/>Virtual</div>
+        <div>
+          <div class="exp-role">AI Intern</div>
+          <div class="exp-company">MathWorks Virtual Internship Program</div>
+          <div class="exp-desc">MATLAB-based machine learning and deep learning curriculum.</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-date">Mar 2023 — Apr 2023<br/>Virtual</div>
+        <div>
+          <div class="exp-role">ML Intern</div>
+          <div class="exp-company">YBI Foundation</div>
+          <div class="exp-desc">Fundamentals of machine learning with Python for business and data analytics.</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-date">Dec 2022 — Feb 2023<br/>Virtual</div>
+        <div>
+          <div class="exp-role">Web Development Intern</div>
+          <div class="exp-company">Internshala</div>
+          <div class="exp-desc">Full-stack projects using HTML, CSS, Bootstrap, JavaScript, PHP, and React.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="section-num">05 — Achievements</div>
+      <h2 class="section-title">Awards &<br/><em>recognition.</em></h2>
+    </div>
+    <div class="ach-grid fade-up">
+      <div></div>
+      <div class="ach-list">
+        <div class="ach-item"><span class="ach-bullet">—</span><span><strong>1st Place</strong> — Poster Presentation: "Predicting the Future Is Not Magic, It Is AI", ECHO, Mar 2022</span></div>
+        <div class="ach-item"><span class="ach-bullet">—</span><span><strong>3rd Place</strong> — Poster Presentation: "Sustainable Environment and AI", ECHO, Dec 2023</span></div>
+        <div class="ach-item"><span class="ach-bullet">—</span><span><strong>Paper Presented</strong> — International Conference on Recent Trends in Applied Mathematics: "Bayesian Networks and Probabilistic Graphical Models on AI for NLP"</span></div>
+        <div class="ach-item"><span class="ach-bullet">—</span><span><strong>Dell AIthon</strong> — Dell Technologies (Jan 2024): AI-powered mock interview avatar using emotion recognition and deep learning</span></div>
+        <div class="ach-item"><span class="ach-bullet">—</span><span><strong>Space India Hackathon</strong> — IISF / ISRO (Dec 2023): Feature extraction from remote sensing data using GIS and ML classification</span></div>
+        <div class="ach-item"><span class="ach-bullet">—</span><span><strong>KaniTamil24 Hackathon</strong> (Dec 2023): "Tamil Paarvai" — YOLO-based object detection annotating images in Tamil</span></div>
+        <div class="ach-item"><span class="ach-bullet">—</span><span><strong>School Head Girl</strong> — Brindavan Public School (2019–2021)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Writing -->
+<section class="section" id="writing">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="section-num">06 — Writing</div>
+      <h2 class="section-title">Notes from<br/><em>the field.</em></h2>
+    </div>
+    <div class="blog-grid-inner fade-up">
+      <div class="blog-card">
+        <div class="blog-cat">Edge Deployment</div>
+        <div class="blog-title">What nobody tells you about deploying CV models on edge boxes</div>
+        <div class="blog-excerpt">Quantisation, FPS constraints, NPU scheduling — lessons from running YOLOv8 on resource-constrained hardware in real client environments.</div>
+        <div class="blog-foot">Coming soon</div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-cat">System Design</div>
+        <div class="blog-title">Config-driven backends: why I stopped hardcoding</div>
+        <div class="blog-excerpt">How a single config.json powers multi-camera, multi-application video analytics — and why this pattern scales cleanly to edge hardware.</div>
+        <div class="blog-foot">Coming soon</div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-cat">Deep Learning</div>
+        <div class="blog-title">FaceNet in production: what benchmark numbers don't tell you</div>
+        <div class="blog-excerpt">What actually matters when running face recognition at 25fps on a fixed surveillance camera with real-world lighting variation and occlusion.</div>
+        <div class="blog-foot">Coming soon</div>
+      </div>
+      <div class="blog-coming">
+        <div class="blog-coming-inner">More articles in progress</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <div class="section-num">07 — Contact</div>
+      <h2 class="section-title">Let's<br/><em>talk.</em></h2>
+    </div>
+    <div class="contact-grid-inner fade-up">
+      <div></div>
+      <div class="contact-body">
+        <p>Open to AI and computer vision engineering roles in Bangalore and beyond. Whether it's a job opportunity, collaboration, or a conversation about edge AI — I'd like to hear from you.</p>
+        <div class="contact-links">
+          <a href="mailto:yasminabuthahir17@gmail.com" class="contact-link">
+            <span>yasminabuthahir17@gmail.com</span>
+            <span class="contact-arrow">→</span>
+          </a>
+          <a href="https://www.linkedin.com/in/yasmin-abuthahir" target="_blank" class="contact-link">
+            <span>LinkedIn</span>
+            <span class="contact-arrow">↗</span>
+          </a>
+          <a href="https://github.com/yasminabuthahir" target="_blank" class="contact-link">
+            <span>GitHub</span>
+            <span class="contact-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-text">Yasmin A. · Bangalore, India · 2025</div>
+  <div class="footer-text">AI & Computer Vision Engineer</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
